@@ -52,7 +52,8 @@ async function applyMood(mood) {
    document.body.style.background = info.gradient; // gradient
   document.body.style.color = info.color;         // text color
 
-  quoteEl.textContent = info.defaultQuote;
+  quoteEl.textContent = info.quotes[Math.floor(Math.random() * info.quotes.length)];
+
   localStorage.setItem("lastMood", mood);
 
   gptStatusEl.textContent = gptToggle.checked ? "on" : "off";
